@@ -73,9 +73,12 @@ The original has three layers:
 
 ### Phase 5: Polish & Test
 
-- [ ] Manual smoke test: spawn, read, write, kill, list
-- [ ] Manual smoke test: web UI live streaming
-- [ ] README.md
+- [x] Smoke test: spawn, read, write, kill, list (all pass via `pi -e -p`)
+- [x] Pattern filtering in pty_read (tested with `pattern='beta'`)
+- [x] Interactive pty_write + pty_read round-trip
+- [x] pty_kill with cleanup=true removes session from pty_list
+- [ ] Manual smoke test: web UI live streaming (requires interactive `/pty` command)
+- [x] README.md
 
 ## Dropped Features
 

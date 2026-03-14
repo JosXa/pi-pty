@@ -29,17 +29,16 @@ export function registerListTool(pi: ExtensionAPI, manager: PTYManager) {
 
       if (sessions.length === 0) {
         return {
-          content: [{ type: 'text' as const, text: '<pty_list>\nNo active PTY sessions.\n</pty_list>' }],
+          content: [{ type: 'text' as const, text: 'No PTY sessions found.' }],
           details: {},
         }
       }
 
-      const lines = ['<pty_list>']
+      const lines = ['PTY sessions:']
       for (const session of sessions) {
         lines.push(...formatSessionInfo(session))
       }
       lines.push(`Total: ${sessions.length} session(s)`)
-      lines.push('</pty_list>')
 
       return {
         content: [{ type: 'text' as const, text: lines.join('\n') }],

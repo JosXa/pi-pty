@@ -35,13 +35,11 @@ function formatPtyOutput(
   paginationMessage: string,
   endMessage: string
 ): string {
-  return [
-    `<pty_output id="${id}" status="${status}"${pattern ? ` pattern="${pattern}"` : ''}>`,
-    ...formattedLines,
-    '',
-    hasMore ? paginationMessage : endMessage,
-    '</pty_output>',
-  ].join('\n')
+  const header = pattern
+    ? `PTY output for ${id} (status: ${status}, pattern: ${pattern})`
+    : `PTY output for ${id} (status: ${status})`
+
+  return [header, ...formattedLines, '', hasMore ? paginationMessage : endMessage].join('\n')
 }
 
 function validateRegex(pattern: string): boolean {
@@ -87,10 +85,9 @@ function handlePatternRead(
 
   if (result.matches.length === 0) {
     return [
-      `<pty_output id="${id}" status="${session.status}" pattern="${pattern}">`,
+      `PTY output for ${id} (status: ${session.status}, pattern: ${pattern})`,
       `No lines matched the pattern '${pattern}'.`,
       `Total lines in buffer: ${result.totalLines}`,
-      '</pty_output>',
     ].join('\n')
   }
 
@@ -115,10 +112,9 @@ function handlePlainRead(
 
   if (result.lines.length === 0) {
     return [
-      `<pty_output id="${id}" status="${session.status}">`,
+      `PTY output for ${id} (status: ${session.status})`,
       '(No output available - buffer is empty)',
       `Total lines: ${result.totalLines}`,
-      '</pty_output>',
     ].join('\n')
   }
 

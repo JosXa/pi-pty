@@ -66,14 +66,12 @@ export function registerSpawnTool(pi: ExtensionAPI, manager: PTYManager) {
       })
 
       const output = [
-        '<pty_spawned>',
-        `ID: ${info.id}`,
+        `Spawned PTY session ${info.id}`,
         `Title: ${info.title}`,
         `Command: ${info.command} ${info.args.join(' ')}`,
         `Workdir: ${info.workdir}`,
         `PID: ${info.pid}`,
         `Status: ${info.status}`,
-        '</pty_spawned>',
       ].join('\n')
 
       return {

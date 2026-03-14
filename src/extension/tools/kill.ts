@@ -52,12 +52,10 @@ export function registerKillTool(pi: ExtensionAPI, manager: PTYManager) {
         : ' (session retained for log access)'
 
       const text = [
-        '<pty_killed>',
-        `${action}: ${params.id}${cleanupNote}`,
+        `${action} PTY session ${params.id}${cleanupNote}`,
         `Title: ${session.title}`,
         `Command: ${session.command} ${session.args.join(' ')}`,
         `Final line count: ${session.lineCount}`,
-        '</pty_killed>',
       ].join('\n')
 
       return {

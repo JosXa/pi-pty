@@ -21,7 +21,7 @@ Clone into your Pi extensions directory:
 
 ```bash
 cd ~/.pi/agent/extensions
-git clone https://github.com/YOUR_USER/pi-pty.git
+git clone https://github.com/josxa/pi-pty.git
 cd pi-pty
 npm install
 npm run build:web

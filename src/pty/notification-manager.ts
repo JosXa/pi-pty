@@ -56,13 +56,11 @@ export class NotificationManager {
         : displayTitle
 
     const lines = [
-      '<pty_exited>',
-      `ID: ${session.id}`,
+      `PTY session exited: ${session.id}`,
       `Description: ${truncatedTitle}`,
       `Exit Code: ${exitCode}`,
       `Output Lines: ${lineCount}`,
       `Last Line: ${lastLine}`,
-      '</pty_exited>',
       '',
     ]
 
